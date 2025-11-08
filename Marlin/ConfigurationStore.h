@@ -1,5 +1,4 @@
-#ifndef CONFIG_STORE_H
-#define CONFIG_STORE_H
+#pragma once
 
 #include "Configuration.h"
 
@@ -18,5 +17,3 @@ void Config_RetrieveSettings();
 FORCE_INLINE void Config_StoreSettings() {}
 FORCE_INLINE void Config_RetrieveSettings() { Config_ResetDefault(); Config_PrintSettings(); }
 #endif
-
-#endif//CONFIG_STORE_H

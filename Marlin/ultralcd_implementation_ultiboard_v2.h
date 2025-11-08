@@ -1,5 +1,4 @@
-#ifndef ULTRA_LCD_IMPLEMENTATION_ULTIBOARD_V2_H
-#define ULTRA_LCD_IMPLEMENTATION_ULTIBOARD_V2_H
+#pragma once
 
 /**
 * Implementation of the LCD display routines for a SSD1309 OLED graphical display connected with i2c.
@@ -1098,4 +1097,3 @@ static void lcd_implementation_quick_feedback()
 #endif
     led_write(8, 0xAA);//LEDOUT
 }
-#endif//ULTRA_LCD_IMPLEMENTATION_ULTIBOARD_V2_H

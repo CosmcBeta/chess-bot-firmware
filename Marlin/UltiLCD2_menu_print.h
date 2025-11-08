@@ -1,5 +1,4 @@
-#ifndef ULTI_LCD2_MENU_PRINT_H
-#define ULTI_LCD2_MENU_PRINT_H
+#pragma once
 
 #include "SdFatConfig.h"
 
@@ -33,5 +32,3 @@ void lcd_clear_cache();
 void doCancelPrint();
 
 extern bool primed;
-
-#endif//ULTI_LCD2_MENU_PRINT_H

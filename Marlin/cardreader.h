@@ -1,5 +1,4 @@
-#ifndef CARDREADER_H
-#define CARDREADER_H
+#pragma once
 
 #ifdef SDSUPPORT
 
@@ -114,4 +113,3 @@ extern CardReader card;
 #define IS_SD_PRINTING (false)
 
 #endif //SDSUPPORT
-#endif

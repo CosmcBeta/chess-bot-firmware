@@ -10,10 +10,7 @@
  *http://code.google.com/p/u8glib/
  *License: http://opensource.org/licenses/BSD-3-Clause
  */
-
-
-#ifndef ULTRA_LCD_IMPLEMENTATION_DOGM_H
-#define ULTRA_LCD_IMPLEMENTATION_DOGM_H
+#pragma once
 
 /**
 * Implementation of the LCD display routines for a DOGM128 graphic display. These are common LCD 128x64 pixel graphic displays.
@@ -138,7 +135,7 @@ static void lcd_implementation_clear()
 // Check this article: http://arduino.cc/forum/index.php?topic=91395.25;wap2
 //
 //	u8g.firstPage();
-//	do {	
+//	do {
 //			u8g.setColorIndex(0);
 //			u8g.drawBox (0, 0, u8g.getWidth(), u8g.getHeight());
 //			u8g.setColorIndex(1);
@@ -592,6 +589,3 @@ static void lcd_implementation_quick_feedback()
     }
 #endif
 }
-#endif//ULTRA_LCD_IMPLEMENTATION_DOGM_H
-
-

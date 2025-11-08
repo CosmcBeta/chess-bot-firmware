@@ -1,11 +1,4 @@
-//
-// based on LiquidCrystal library from ArduinoIDE, see http://arduino.cc
-//  modified 27 Jul 2011
-// by Ilya V. Danilov http://mk90.ru/
-//
-
-#ifndef LiquidCrystalRus_h
-#define LiquidCrystalRus_h
+#pragma once
 
 #include <inttypes.h>
 #include "Print.h"
@@ -125,5 +118,3 @@ private:
   uint8_t _dram_model;
   uint8_t utf_hi_char; // UTF-8 high part
 };
-
-#endif

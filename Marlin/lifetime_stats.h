@@ -1,5 +1,4 @@
-#ifndef LIFETIME_STATS_H
-#define LIFETIME_STATS_H
+#pragma once
 
 extern unsigned long lifetime_minutes;
 extern unsigned long lifetime_print_minutes;
@@ -14,5 +13,3 @@ void lifetime_stats_tick();
 
 void lifetime_stats_print_start();
 void lifetime_stats_print_end();
-
-#endif//LIFETIME_STATS_H

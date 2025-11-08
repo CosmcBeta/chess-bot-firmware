@@ -1,10 +1,7 @@
-#include "Marlin.h"
-
 #ifdef USE_WATCHDOG
 #include <avr/wdt.h>
 
 #include "watchdog.h"
-#include "ultralcd.h"
 
 //===========================================================================
 //=============================private variables ============================

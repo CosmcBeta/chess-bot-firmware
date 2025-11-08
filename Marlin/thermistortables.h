@@ -1,5 +1,4 @@
-#ifndef THERMISTORTABLES_H_
-#define THERMISTORTABLES_H_
+#pragma once
 
 #include "Marlin.h"
 
@@ -777,5 +776,3 @@ const short temptable_60[][2] PROGMEM = {
 #  define HEATER_BED_RAW_LO_TEMP 0
 # endif
 #endif
-
-#endif //THERMISTORTABLES_H_

@@ -1,10 +1,6 @@
-// Tonokip RepRap firmware rewrite based off of Hydra-mmm firmware.
-// Licence: GPL
+#pragma once
 
-#ifndef MARLIN_H
-#define MARLIN_H
-
-#define  FORCE_INLINE __attribute__((always_inline)) inline
+#include "force_inline.hpp"
 
 #include <math.h>
 #include <stdio.h>
@@ -236,6 +232,4 @@ extern uint8_t active_extruder;
   # define ARRAY_BY_EXTRUDERS(v1, v2, v3) { v1, v2 }
 #else
   # define ARRAY_BY_EXTRUDERS(v1, v2, v3) { v1 }
-#endif
-
 #endif

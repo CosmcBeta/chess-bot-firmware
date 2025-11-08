@@ -1,7 +1,6 @@
-#ifndef WATCHDOG_H
-#define WATCHDOG_H
+#pragma once
 
-#include "Marlin.h"
+#include "force_inline.hpp"
 
 #ifdef USE_WATCHDOG
   // initialise watch dog with a 1 sec interrupt time
@@ -12,6 +11,4 @@
   //If we do not have a watchdog, then we can have empty functions which are optimized away.
   FORCE_INLINE void watchdog_init() {};
   FORCE_INLINE void watchdog_reset() {};
-#endif
-
 #endif

@@ -1,5 +1,4 @@
-#ifndef ULTI_LCD2_H
-#define ULTI_LCD2_H
+#pragma once
 
 #include "Configuration.h"
 
@@ -31,5 +30,3 @@ extern float dsp_temperature_bed;
 void lcd_menu_main();
 
 #endif
-
-#endif//ULTI_LCD2_H

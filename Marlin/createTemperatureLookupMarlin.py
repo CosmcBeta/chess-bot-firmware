@@ -22,7 +22,7 @@ Options:
   --num-temps=...   the number of temperature points to calculate (default: 20)
 """
 
-from math import *
+import math
 import sys
 import getopt
 
@@ -38,9 +38,9 @@ class Thermistor:
         self.rp = rp                   # pull-up resistance
         self.vadc = 5.0                # ADC reference
         self.vcc = 5.0                 # supply voltage to potential divider
-        a1 = log(r1)
-        a2 = log(r2)
-        a3 = log(r3)
+        a1 = math.log(r1)
+        a2 = math.log(r2)
+        a3 = math.log(r3)
         z = a1 - a2
         y = a1 - a3
         x = 1/t1 - 1/t2
@@ -58,27 +58,27 @@ class Thermistor:
         "Convert ADC reading into a temperature in Celsius"
         v = adc * self.vadc / (1024 * 16)   # convert the 10 bit ADC value to a voltage
         r = self.rp * v / (self.vcc - v)    # resistance of thermistor
-        lnr = log(r)
+        lnr = math.log(r)
         Tinv = self.c1 + (self.c2*lnr) + (self.c3*pow(lnr,3))
         return (1/Tinv) - 273.15        # temperature
 
     def adc(self,temp):
         "Convert temperature into a ADC reading"
         y = (self.c1 - (1/(temp+273.15))) / (2*self.c3)
-	x = sqrt(pow(self.c2 / (3*self.c3),3) + pow(y,2))
-        r = exp(pow(x-y,1.0/3) - pow(x+y,1.0/3)) # resistance of thermistor
+        x = math.sqrt(pow(self.c2 / (3*self.c3),3) + pow(y,2))
+        r = math.exp(pow(x-y,1.0/3) - pow(x+y,1.0/3)) # resistance of thermistor
         return (r / (self.rp + r)) * (1024*16)
 
 def main(argv):
 
-    rp = 4700;
-    t1 = 25;
-    r1 = 100000;
-    t2 = 150;
-    r2 = 1641.9;
-    t3 = 250;
-    r3 = 226.15;
-    num_temps = int(36);
+    rp = 4700
+    t1 = 25
+    r1 = 100000
+    t2 = 150
+    r2 = 1641.9
+    t3 = 250
+    r3 = 226.15
+    num_temps = int(36)
 
     try:
         opts, args = getopt.getopt(argv, "h", ["help", "rp=", "t1=", "t2=", "t3=", "num-temps="])
@@ -110,29 +110,29 @@ def main(argv):
     max_adc = (1024 * 16) - 1
     min_temp = 0
     max_temp = 350
-    increment = int(max_adc/(num_temps-1));
+    increment = int(max_adc/(num_temps-1))
 
     t = Thermistor(rp, t1, r1, t2, r2, t3, r3)
     tmp = (min_temp - max_temp) / (num_temps-1)
-    print tmp
-    temps = range(max_temp, min_temp + tmp, tmp);
+    print(tmp)
+    temps = range(max_temp, int(min_temp + tmp), int(tmp))
 
-    print "// Thermistor lookup table for Marlin"
-    print "// ./createTemperatureLookup.py --rp=%s --t1=%s:%s --t2=%s:%s --t3=%s:%s --num-temps=%s" % (rp, t1, r1, t2, r2, t3, r3, num_temps)
-    print "#define NUMTEMPS %s" % (len(temps))
-    print "short temptable[NUMTEMPS][2] = {"
+    print("// Thermistor lookup table for Marlin")
+    print("// ./createTemperatureLookup.py --rp=%s --t1=%s:%s --t2=%s:%s --t3=%s:%s --num-temps=%s" % (rp, t1, r1, t2, r2, t3, r3, num_temps))
+    print("#define NUMTEMPS %s" % (len(temps)))
+    print("short temptable[NUMTEMPS][2] = {")
 
     counter = 0
     for temp in temps:
         counter = counter +1
         if counter == len(temps):
-            print "   {%s, %s}" % (int(t.adc(temp)), temp)
+            print("   {%s, %s}" % (int(t.adc(temp)), temp))
         else:
-            print "   {%s, %s}," % (int(t.adc(temp)), temp)
-    print "};"
+            print("   {%s, %s}," % (int(t.adc(temp)), temp))
+    print("};")
 
 def usage():
-    print __doc__
+    print(__doc__)
 
 if __name__ == "__main__":
     main(sys.argv[1:])

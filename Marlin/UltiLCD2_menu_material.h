@@ -1,5 +1,6 @@
-#ifndef ULTI_LCD2_MENU_MATERIAL_H
-#define ULTI_LCD2_MENU_MATERIAL_H
+#pragma once
+
+#include <cstdint>
 
 struct materialSettings
 {
@@ -50,5 +51,3 @@ void lcd_material_set_material(uint8_t nr, uint8_t e);
 void lcd_material_store_material(uint8_t nr);
 void lcd_material_read_current_material();
 void lcd_material_store_current_material();
-
-#endif//ULTI_LCD2_MENU_MATERIAL_H

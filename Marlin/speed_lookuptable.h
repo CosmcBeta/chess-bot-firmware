@@ -1,5 +1,4 @@
-#ifndef SPEED_LOOKUPTABLE_H
-#define SPEED_LOOKUPTABLE_H
+#pragma once
 
 #include "Marlin.h"
 
@@ -146,7 +145,5 @@ const uint16_t speed_lookuptable_slow[256][2] PROGMEM = {
    {1275, 5}, {1270, 5}, {1265, 5}, {1260, 5}, {1255, 5}, {1250, 5}, {1245, 5}, {1240, 5},
    {1235, 5}, {1230, 5}, {1225, 5}, {1220, 5}, {1215, 4}, {1211, 5}, {1206, 5}, {1201, 5},
 };
-
-#endif
 
 #endif

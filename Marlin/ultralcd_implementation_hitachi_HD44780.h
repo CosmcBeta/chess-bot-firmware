@@ -1,5 +1,4 @@
-#ifndef ULTRA_LCD_IMPLEMENTATION_HITACHI_HD44780_H
-#define ULTRA_LCD_IMPLEMENTATION_HITACHI_HD44780_H
+#pragma once
 
 /**
 * Implementation of the LCD display routines for a Hitachi HD44780 display. These are common LCD character displays.
@@ -759,5 +758,3 @@ static uint8_t lcd_implementation_read_slow_buttons()
   #endif
 }
 #endif
-
-#endif//ULTRA_LCD_IMPLEMENTATION_HITACHI_HD44780_H

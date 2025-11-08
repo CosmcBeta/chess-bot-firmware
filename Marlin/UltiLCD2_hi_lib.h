@@ -1,5 +1,4 @@
-#ifndef ULTI_LCD2_HI_LIB_H
-#define ULTI_LCD2_HI_LIB_H
+#pragma once
 
 #include "UltiLCD2_low_lib.h"
 #include "UltiLCD2_gfx.h"
@@ -119,5 +118,3 @@ extern uint8_t led_glow_dir;
 #else
 #define BED_MENU_OFFSET 0
 #endif
-
-#endif//ULTI_LCD2_HI_LIB_H
