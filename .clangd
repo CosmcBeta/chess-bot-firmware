@@ -1,9 +1,0 @@
-CompileFlags:
-  Add:
-    - -I/opt/homebrew/opt/avr-gcc/avr/include/
-    - -D__AVR_ATmega2560__
-    - -DF_CPU=16000000L
-    - -DARDUINO=10819
-    - -mmcu=atmega2560
-    - -I/Users/rileycarr/Library/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino
-    - -I/Users/rileycarr/Library/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/mega
