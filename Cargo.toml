@@ -1,3 +1,3 @@
 [workspace]
 resolver = "3"
-members = ["avr", "firmware", "hal", "simulator"]
+members = ["avr", "firmware", "font-gen", "hal", "simulator"]
