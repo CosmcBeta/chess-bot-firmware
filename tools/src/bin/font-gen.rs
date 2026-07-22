@@ -1,4 +1,10 @@
-use std::{cmp::max, error::Error, fmt::Write, fs::File};
+use std::{
+    cmp::max,
+    error::Error,
+    fmt::Write,
+    fs::File,
+    path::{Path, PathBuf},
+};
 
 use clap::Parser;
 use image::{ImageError, ImageReader, Pixel, RgbaImage};
@@ -110,7 +116,7 @@ const LAYOUT: [CellDef; 128] = [
     CellDef::Symbol(Symbol::RightTriangle),
     CellDef::Symbol(Symbol::LeftTriangle),
     CellDef::Symbol(Symbol::ChessRook),
-    CellDef::Empty,
+    CellDef::Ascii(' '),
     CellDef::Empty,
     CellDef::Empty,
     CellDef::Empty,
@@ -144,12 +150,16 @@ const LAYOUT: [CellDef; 128] = [
 #[command(about)]
 struct Args {
     /// File path for the png of the font
-    #[arg(short, long, default_value_t = "assets/fonts/default-text.png".to_string())]
-    input: String,
+    #[arg(short, long, default_value = "assets/fonts/default-text.png")]
+    input: PathBuf,
 
     /// Directory of the outputted file
-    #[arg(short, long, default_value_t = "firmware/src/graphics/fonts/default-font.rs".to_string())]
-    output: String,
+    #[arg(
+        short,
+        long,
+        default_value = "firmware/src/graphics/fonts/default.rs"
+    )]
+    output: PathBuf,
 }
 
 #[derive(Copy, Clone)]
@@ -195,7 +205,7 @@ fn main() -> Result<(), Box<dyn Error>> {
 
     let image = load_image(&args.input)?;
 
-    let glyphs = create_glyphs(&image)?.map(|glyph| match glyph {
+    let glyphs = create_glyphs(&image).map(|glyph| match glyph {
         Some(g) => g,
         None => {
             let bitmap = [0u8; 8];
@@ -208,11 +218,11 @@ fn main() -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 
-fn load_image(path: &str) -> Result<RgbaImage, ImageError> {
+fn load_image(path: &Path) -> Result<RgbaImage, ImageError> {
     Ok(ImageReader::open(path)?.decode()?.to_rgba8())
 }
 
-fn create_glyphs(img: &RgbaImage) -> Result<[Option<Glyph>; 128], ImageError> {
+fn create_glyphs(img: &RgbaImage) -> [Option<Glyph>; 128] {
     let mut glyphs: [Option<Glyph>; 128] = [None; 128];
 
     for row in 0..ROWS {
@@ -252,10 +262,10 @@ fn create_glyphs(img: &RgbaImage) -> Result<[Option<Glyph>; 128], ImageError> {
         }
     }
 
-    Ok(glyphs)
+    glyphs
 }
 
-fn create_file(glyphs: &[Glyph; 128], output_path: &str) -> Result<(), Box<dyn Error>> {
+fn create_file(glyphs: &[Glyph; 128], output_path: &Path) -> Result<(), Box<dyn Error>> {
     let mut buffer = String::new();
 
     writeln!(
@@ -269,22 +279,26 @@ fn create_file(glyphs: &[Glyph; 128], output_path: &str) -> Result<(), Box<dyn E
 // ----------------------------------------------------\n"
     )?;
 
-    writeln!(&mut buffer, "const FONT: [Glyph; 128] = [")?;
-    for (index, glyph) in glyphs.iter().enumerate() {
-        writeln!(&mut buffer, "\t// ASCII {index}")?;
-        writeln!(&mut buffer, "\tGlyph {{")?;
+    writeln!(&mut buffer, "use crate::graphics::types::{{Font, Glyph}};\n")?;
 
-        writeln!(&mut buffer, "\t\twidth: {},", glyph.width)?;
-        writeln!(&mut buffer, "\t\tbitmap: [")?;
+    writeln!(&mut buffer, "pub const DEFAULT: Font = Font {{")?;
+    writeln!(&mut buffer, "\theight: {},", CELL_H)?;
+    writeln!(&mut buffer, "\tglyphs: [")?;
+    for (index, glyph) in glyphs.iter().enumerate() {
+        writeln!(&mut buffer, "\t\t// ASCII {index}")?;
+        writeln!(&mut buffer, "\t\tGlyph {{")?;
+
+        writeln!(&mut buffer, "\t\t\twidth: {},", glyph.width)?;
+        writeln!(&mut buffer, "\t\t\tbitmap: [")?;
 
         for byte in glyph.bitmap {
-            writeln!(&mut buffer, "\t\t\t{:#010b},", byte)?;
+            writeln!(&mut buffer, "\t\t\t\t{:#010b},", byte)?;
         }
 
-        writeln!(&mut buffer, "\t\t],\n\t}},")?;
+        writeln!(&mut buffer, "\t\t\t],\n\t\t}},")?;
     }
 
-    writeln!(&mut buffer, "];")?;
+    writeln!(&mut buffer, "\t],\n}};")?;
     {
         use std::io::Write;
 
