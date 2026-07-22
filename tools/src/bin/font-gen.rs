@@ -154,11 +154,7 @@ struct Args {
     input: PathBuf,
 
     /// Directory of the outputted file
-    #[arg(
-        short,
-        long,
-        default_value = "firmware/src/graphics/fonts/default.rs"
-    )]
+    #[arg(short, long, default_value = "firmware/src/graphics/fonts/default.rs")]
     output: PathBuf,
 }
 
@@ -279,7 +275,10 @@ fn create_file(glyphs: &[Glyph; 128], output_path: &Path) -> Result<(), Box<dyn 
 // ----------------------------------------------------\n"
     )?;
 
-    writeln!(&mut buffer, "use crate::graphics::types::{{Font, Glyph}};\n")?;
+    writeln!(
+        &mut buffer,
+        "use crate::graphics::types::{{Font, Glyph}};\n"
+    )?;
 
     writeln!(&mut buffer, "pub const DEFAULT: Font = Font {{")?;
     writeln!(&mut buffer, "\theight: {},", CELL_H)?;
