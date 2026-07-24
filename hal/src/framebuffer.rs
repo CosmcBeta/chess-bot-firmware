@@ -24,19 +24,18 @@ impl FrameBuffer {
     }
 
     pub fn set_pixel(&mut self, x: u8, y: u8, on: bool) {
-        // checks for bounds
         if x >= self.width || y >= self.height {
             return;
         }
 
-        let bit_position = x as usize + y as usize * self.width as usize;
-        let byte = bit_position / 8;
-        let bit = bit_position % 8;
+        let page = y / 8;
+        let bit = y % 8;
+        let byte_index = page as usize * self.width as usize + x as usize;
 
         if on {
-            self.buffer[byte] |= 1 << bit;
+            self.buffer[byte_index] |= 1 << bit;
         } else {
-            self.buffer[byte] &= !(1 << bit);
+            self.buffer[byte_index] &= !(1 << bit);
         }
     }
 

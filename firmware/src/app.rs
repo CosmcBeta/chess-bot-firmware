@@ -1,6 +1,6 @@
 use core::mem;
 
-use hal::{board::Board, framebuffer::FrameBuffer, input::InputDevice};
+use hal::{board::Board, display::Display, framebuffer::FrameBuffer, input::InputDevice};
 
 use crate::graphics::screen::Screen;
 
@@ -15,6 +15,12 @@ impl App {
             framebuffer: FrameBuffer::new(),
             screen: Screen::Splash,
         }
+    }
+
+    pub fn tick<B: Board>(&mut self, board: &mut B) {
+        self.update(board);
+        self.draw(board);
+        board.display().flush(self.framebuffer.as_bytes());
     }
 
     pub fn update<B: Board>(&mut self, board: &mut B) {
