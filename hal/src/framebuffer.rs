@@ -15,6 +15,10 @@ impl FrameBuffer {
         }
     }
 
+    pub fn as_bytes(&self) -> &[u8; 1024] {
+        &self.buffer
+    }
+
     pub fn clear(&mut self) {
         self.buffer = [0; 1024];
     }
